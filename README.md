@@ -153,6 +153,35 @@ The bot wins less than half its trades. It makes money because its winners are l
 
 > ⚠️ **Read this with care.** The live settings (risk % and trailing stop) were chosen using this same 2026 data, so this is an **in-sample** result and is likely better than what live trading will deliver. Real trading also has slippage and changing spreads, and the outcome depends heavily on compounding. Losing more than half the account in the first weeks is exactly what a real account could go through too. A backtest is not a promise of future results.
 
+## Update: a filter for stalled trends (live since 18 Dec 2026)
+
+Looking back over the year, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. A new filter now screens those trades.
+
+**What it skips.** When the market is trending, the bot looks at the last 24 closed hourly bars and finds the extreme on the trade's side: the highest high for a buy, the lowest low for a sell. If that extreme was set **2 to 16 hours ago**, the trend has made its push and then stalled. A new Ribbon signal at that point is usually a late entry into a move that is running out, so the bot skips it. Ribbon trades in other market conditions, and all the other setups, are not affected.
+
+**Why it adds profit.**
+- **The skipped trades were the weak ones.** Trades the filter skips reached +1R (a gain equal to the amount risked) before −1R only **45%** of the time. Trend trades it keeps did so **54%** of the time.
+- **Together they lost money.** The 554 skipped trend trades lost **57R** combined over the year.
+- **Fewer losing trades pile up.** Without them, fewer losing positions build up on the same side while a trend stalls, which is where the deepest drawdowns came from.
+
+**How it was chosen.** The rule was found using January–June data only, then checked on July–December, where it held for both buys and sells.
+
+The same test was run twice with the filter off and on (1 Jan – 15 Dec 2026, real ticks, $3,000 start, 1% risk per trade):
+
+| Result | Filter off | Filter on |
+|---|---|---|
+| Trades | 1,943 | 1,401 |
+| Ending balance | $19,616 | $39,531 |
+| Win rate | 44.9% | 48.6% |
+| Total result (R = amount risked per trade) | +228.9R | +288.9R |
+| Maximum drawdown | 38.0R (32.4%) | 30.9R (27.1%) |
+| Worst day / worst week | −12.8R / −23.8R | −9.0R / −18.3R |
+| Months where filter on did better | | 9 of 12 |
+
+This is a newer run of the test version and it continues to 15 December, so the "filter off" figures do not exactly match the year described above.
+
+> ⚠️ **Not proven yet.** The 95% range for the improvement runs from −10R to +134R, so a gain this size could still partly be luck. The filter also came from the same 2026 data. The live account is now running with it, and that is what will show whether it holds.
+
 ## What I learned
 
 - **Let the results decide what stays.** After reviewing the full record of every setup, each one was kept, tuned or switched off based on its results, not on how good it looked on paper.
