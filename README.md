@@ -130,7 +130,7 @@ To see how the bot would have handled a full year, its trading logic was rebuilt
 
 ![Backtest balance with the stalled-trend filter off and on, 1 Jan – 15 Dec 2026, starting at $3,000](backtest-V3.4.2.png)
 
-| Result | Filter off | Filter on (live) |
+| Result | v3.4.1 (filter off) | v3.4.2 (filter on, live) |
 |---|---|---|
 | Trades | 1,943 | 1,401 |
 | Ending balance | $19,616 | $39,531 |
