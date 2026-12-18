@@ -116,46 +116,48 @@ Alongside this, the full strategy was backtested over a year of real tick data (
 
 ## Backtest: one year on real ticks
 
-To see how the bot would have handled a full year, its trading logic was rebuilt as a test version and run in the **MetaTrader 5 Strategy Tester** on **100% real ticks**.
+To see how the bot would have handled a full year, its trading logic was rebuilt as a test version and run in the **MetaTrader 5 Strategy Tester** on **100% real ticks**. The same year was run twice: once **without** and once **with** the stalled-trend filter added in v3.4.2 ([explained below](#the-stalled-trend-filter-live-since-18-dec-2026)). The live account runs with the filter on.
 
 | Setting | Value |
 |---|---|
-| Data | 100% real ticks (89 million ticks) |
-| Period | 1 Jan – 4 Dec 2026 |
+| Data | 100% real ticks (93 million ticks) |
+| Period | 1 Jan – 15 Dec 2026 |
 | Symbol | XAUUSD (gold) |
 | Starting capital | $3,000 |
 | Risk | 1% of equity per trade (position size grows and shrinks with the account) |
-| Trades | 1,902 |
 
 **Does the backtest behave like the real bot?** Its trades were checked against the live bot's own trade log from another machine: **99.89% of entries matched** the trades the bot actually took.
 
-![Backtest balance, Jan–Dec 2026, starting at $3,000](backtest-balance.png)
+![Backtest balance with the stalled-trend filter off and on, 1 Jan – 15 Dec 2026, starting at $3,000](backtest-V3.4.2.png)
 
-### How the year went
+| Result | Filter off | Filter on (live) |
+|---|---|---|
+| Trades | 1,943 | 1,401 |
+| Ending balance | $19,616 | $39,531 |
+| Profit factor | 1.20 | 1.37 |
+| Win rate | 44.9% (average win $113, average loss $77) | 48.6% (average win $198, average loss $137) |
+| Total result (R = amount risked per trade) | +228.9R | +288.9R |
+| Maximum drawdown | 38.0R (32.4%) | 30.9R (27.1%) |
+| Worst day / worst week | −12.8R / −23.8R | −9.0R / −18.3R |
+| Losing months | 5 of 12 | 1 of 12 |
+| Longest losing streak | 19 trades | 19 trades |
 
-- **January was the hardest month.** The account fell to **$1,382 on 3 February**, 54% below where it started. This was the worst point of the year.
-- **February–March:** it recovered and reached **$6,580** by the end of March.
-- **April–July:** mostly sideways, moving between about $6,000 and $8,000.
-- **August–September:** strong trending months took it from **$7,227 to $17,560**.
-- **October:** a pullback of about a quarter from the peak.
-- **November:** it climbed again and finished at **$27,641** on 4 December.
+With the filter on, the result in R was better in 9 of the 12 months.
 
-| Result | Value |
-|---|---|
-| Ending balance | $27,641 (from $3,000) |
-| Profit factor | 1.29 |
-| Win rate | 45.5% (average win $128, average loss $83) |
-| Maximum drawdown | 27% at the largest dollar drop (October); up to 60% from the early peak to the February low, while the account was still small |
-| Losing months | 4 of 12 |
-| Sharpe ratio | 2.39 |
+### How the year went (filter on)
 
-The bot wins less than half its trades. It makes money because its winners are larger than its losers, and it has to sit through long losing streaks (up to 18 in a row) to get there.
+- **January was the hardest month.** The account fell to **$2,473 on 16 January**, 18% below where it started and 27% below its early-January high. This was the worst point of the year.
+- **February–July:** a slow, steady climb; every month finished up, reaching **$10,304** by the end of July.
+- **August–September:** strong trending months took it to **$26,799**.
+- **October:** mostly flat.
+- **November:** the best month, ending at **$45,201**. The peak was **$46,619 on 4 December**.
+- **First half of December:** the largest dollar drop of the year, about 16%, finishing at **$39,531** on 15 December.
 
-> ⚠️ **Read this with care.** The live settings (risk % and trailing stop) were chosen using this same 2026 data, so this is an **in-sample** result and is likely better than what live trading will deliver. Real trading also has slippage and changing spreads, and the outcome depends heavily on compounding. Losing more than half the account in the first weeks is exactly what a real account could go through too. A backtest is not a promise of future results.
+The bot wins a little under half its trades. It makes money because its winners are larger than its losers, and it has to sit through long losing streaks (up to 19 in a row) to get there.
 
-## Update: a filter for stalled trends (live since 18 Dec 2026)
+### The stalled-trend filter (live since 18 Dec 2026)
 
-Looking back over the year, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. A new filter now screens those trades.
+Looking back over the year, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. This filter screens those trades.
 
 **What it skips.** When the market is trending, the bot looks at the last 24 closed hourly bars and finds the extreme on the trade's side: the highest high for a buy, the lowest low for a sell. If that extreme was set **2 to 16 hours ago**, the trend has made its push and then stalled. A new Ribbon signal at that point is usually a late entry into a move that is running out, so the bot skips it. Ribbon trades in other market conditions, and all the other setups, are not affected.
 
@@ -166,30 +168,14 @@ Looking back over the year, most of the drawdown came from one place: **EMA Ribb
 
 **How it was chosen.** The rule was found using January–June data only, then checked on July–December, where it held for both buys and sells.
 
-The same test was run twice with the filter off and on (1 Jan – 15 Dec 2026, real ticks, $3,000 start, 1% risk per trade):
-
-| Result | Filter off | Filter on |
-|---|---|---|
-| Trades | 1,943 | 1,401 |
-| Ending balance | $19,616 | $39,531 |
-| Win rate | 44.9% | 48.6% |
-| Total result (R = amount risked per trade) | +228.9R | +288.9R |
-| Maximum drawdown | 38.0R (32.4%) | 30.9R (27.1%) |
-| Worst day / worst week | −12.8R / −23.8R | −9.0R / −18.3R |
-| Months where filter on did better | | 9 of 12 |
-
-![Backtest balance with the stalled-trend filter off and on, 1 Jan – 15 Dec 2026, starting at $3,000](backtest-V3.4.2.png)
-
-This is a newer run of the test version and it continues to 15 December, so the "filter off" figures do not exactly match the year described above.
-
-> ⚠️ **Not proven yet.** The 95% range for the improvement runs from −10R to +134R, so a gain this size could still partly be luck. The filter also came from the same 2026 data. The live account is now running with it, and that is what will show whether it holds.
+> ⚠️ **Read this with care.** The live settings (risk %, trailing stop and the stalled-trend filter) were chosen using this same 2026 data, so this is an **in-sample** result and is likely better than what live trading will deliver. The filter's own gain is not proven yet: the 95% range for the improvement runs from −10R to +134R, so part of it could still be luck, and the live account is what will show whether it holds. Real trading also has slippage and changing spreads, and the outcome depends heavily on compounding. Falling more than a quarter from a high in the first weeks, as the test did, is exactly what a real account could go through too. A backtest is not a promise of future results.
 
 ## What I learned
 
 - **Let the results decide what stays.** After reviewing the full record of every setup, each one was kept, tuned or switched off based on its results, not on how good it looked on paper.
 - **One setting can hide a real cost.** The trailing stop used a single number for both when to start trailing and how far to trail. That meant every trade handed back a fixed slice of profit. Splitting it into two settings fixed a problem that was invisible from reading the code alone.
 - **Safety rules can have blind spots.** A guard meant to stop the bot trading against itself only blocked one direction, so it could keep adding to a losing side. Logging every blocked signal, instead of throwing it away, is what made that visible.
-- **Size risk for the worst path, not the average one.** The backtest lost more than half its starting capital in its first weeks. Replaying a year of trading days in random order many times showed that at 2% risk per trade, a drawdown deeper than 50% happened in 88% of runs, against 20% at 1%. The live account uses 1%.
+- **Size risk for the worst path, not the average one.** The backtest fell 27% from its early high within its first weeks. Replaying a year of trading days in random order many times showed that at 2% risk per trade, a drawdown deeper than 50% happened in 88% of runs, against 20% at 1%. The live account uses 1%.
 
 ## How it is developed
 
