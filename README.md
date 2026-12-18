@@ -178,6 +178,8 @@ The same test was run twice with the filter off and on (1 Jan – 15 Dec 2026, r
 | Worst day / worst week | −12.8R / −23.8R | −9.0R / −18.3R |
 | Months where filter on did better | | 9 of 12 |
 
+![Backtest balance with the stalled-trend filter off and on, 1 Jan – 15 Dec 2026, starting at $3,000](backtest-V3.4.2.png)
+
 This is a newer run of the test version and it continues to 15 December, so the "filter off" figures do not exactly match the year described above.
 
 > ⚠️ **Not proven yet.** The 95% range for the improvement runs from −10R to +134R, so a gain this size could still partly be luck. The filter also came from the same 2026 data. The live account is now running with it, and that is what will show whether it holds.
