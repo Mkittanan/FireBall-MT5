@@ -307,7 +307,6 @@ The bot has gone through staged testing before every step up:
 ## Roadmap
 
 - [ ] Measure real swap, commission and slippage on the live account
-- [ ] Check whether the stalled-trend filter's gain holds up in live trading
 - [ ] Finish testing Asian Breakout in simulation on new data before turning it on in the live account
 
 ---
