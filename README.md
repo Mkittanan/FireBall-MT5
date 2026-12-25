@@ -1,26 +1,118 @@
 <p align="center">
-  <img src="fireball-icon.png" alt="FireBall MT5 logo" width="180">
+  <img src="fireball-icon.png" alt="FireBall MT5 logo" width="160">
 </p>
 
-# 🔥 FireBall MT5
+<h1 align="center">FireBall MT5: Automated Gold Trading for MetaTrader 5</h1>
 
-**An algorithmic trading bot for gold (XAUUSD) on MetaTrader 5.**
+<p align="center">
+  <b>Reads the market, picks a setup that fits, and manages the risk on every trade</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Mkittanan/FireBall-MT5/releases"><img src="https://img.shields.io/github/v/release/Mkittanan/FireBall-MT5?style=flat&label=Release&color=ff5722" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat" alt="Windows">
+  <img src="https://img.shields.io/badge/MetaTrader-5-1f6feb?style=flat" alt="MetaTrader 5">
+  <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/Symbol-XAUUSD-d4a017?style=flat" alt="XAUUSD">
+  <img src="https://img.shields.io/badge/Source-Private-555555?style=flat" alt="Private source">
+</p>
+
+<p align="center">
+  <a href="#news">News</a> &nbsp;&middot;&nbsp;
+  <a href="#key-features">Features</a> &nbsp;&middot;&nbsp;
+  <a href="#app-tour">App Tour</a> &nbsp;&middot;&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;&middot;&nbsp;
+  <a href="#how-it-decides">Strategies</a> &nbsp;&middot;&nbsp;
+  <a href="#backtest-one-year-on-real-ticks">Backtest</a> &nbsp;&middot;&nbsp;
+  <a href="#roadmap">Roadmap</a> &nbsp;&middot;&nbsp;
+  <a href="GUIDE.md">User Guide</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Mkittanan/FireBall-MT5/releases">Download</a>
+</p>
+
+<p align="center">
+  <img src="assets/app-home.png" alt="FireBall MT5 home page with sample data: market regime, daily and weekly results, active setups and open positions" width="900">
+  <br>
+  <sub>The home page, shown with made-up sample data. No real account or results appear in any app screenshot here.</sub>
+</p>
+
 A personal project designed, built and tested by **Kittanan Mongkolhattee** (RaY_s_Kan).
 
-> The source code is private. This repository is a showcase: what the bot does, how it is put together, and how it has been tested.
+> The source code is private. This repository is a showcase: what the bot does, how it is put together, and how it has been tested. The Windows app is free to [download](https://github.com/Mkittanan/FireBall-MT5/releases).
 
----
+## News
 
-## What it does
+- **2026-12-18: v3.4.2 released.** Adds the [stalled-trend filter](#the-stalled-trend-filter-live-since-18-dec-2026) for EMA Ribbon. It is off by default in the download and on in the live account.
+- **2026-12-08: Simpler settings (v3.4.0).** Fourteen rarely changed thresholds are now fixed in the program, and the remaining settings sit next to the setups that use them.
+- **2026-12-04: Moved to a real account.** The demo phase finished, and live testing now measures real swap and commission costs.
 
-FireBall watches the gold market around the clock, decides whether conditions suit one of its strategies, and places and manages trades on its own, with risk limits that it enforces on every trade.
+<details>
+<summary>Earlier news</summary>
 
-- Trades **XAUUSD** on **MetaTrader 5**
-- Runs **24/7 unattended** on a Windows machine, trading while the market is open (Monday to Friday) and handling weekends and holidays on its own
-- Has a **bilingual (Thai/English) desktop app** for live monitoring, settings and trade statistics
-- Sends **alerts to Telegram** and on-screen pop-ups for anything important
+- **2026-12-04: Windows Update reminders (v3.3.23).** The bot warns you before an update can restart the PC.
+- **2026-12-02: Settings need confirming (v3.3.19).** Nothing changes until you press CONFIRM, and every change is logged.
+- **2026-11-23: Weekend rules and event alerts (v3.3.10).** Optional Friday cut-off and weekend close, plus alerts before major events.
+- **2026-10-31: Calendar page (v3.2.0).** Daily profit and loss next to high-impact US news.
+- **2026-10-22: New desktop app design (v3.0.0).**
 
-## Download and quick start
+</details>
+
+## Key features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Reads the market first
+
+Sorts conditions into trend, range, squeeze or neutral, and only lets setups built for that regime fire. Nine setups, each with its own on/off switch.
+
+</td>
+<td width="50%" valign="top">
+
+### 🛡️ Risk on every trade
+
+Sizes each position from account equity and stop-loss distance. Trailing stop, daily loss stop and drawdown protection are built in.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🤖 Built to run unattended
+
+Handles weekends and holidays, watches for stale data, and sends Telegram alerts. The desktop app works in Thai and English.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔬 Tested on real ticks
+
+Backtested on 93 million real ticks from 2026: **+288.9R with a 30.9R (27.1%) maximum drawdown**. This is an in-sample result; [read the limits](#backtest-one-year-on-real-ticks).
+
+</td>
+</tr>
+</table>
+
+## App tour
+
+All screens below use sample data.
+
+**Trades:** open positions with live stop-loss levels, and a count of why signals were blocked today.
+
+<img src="assets/app-trades.png" alt="Trades page with sample positions and block reasons" width="900">
+
+**Calendar:** profit and loss per day and week, next to high-impact US news and holidays.
+
+<img src="assets/app-calendar.png" alt="Calendar page with sample daily results and economic news" width="900">
+
+**Settings:** risk settings on the left, a strategy tab on the right. Changes apply only after CONFIRM.
+
+<p>
+  <img src="assets/app-settings-risk.png" alt="Risk settings panel with default values" width="400">
+  <img src="assets/app-settings-strategy.png" alt="Strategy settings panel with default values" width="400">
+</p>
+
+## Quick start
 
 1. Install **MetaTrader 5**, log in to your account (start with a demo account) and turn on **Algo Trading**.
 2. Download `FireBall_MT5.exe` from the [Releases page](https://github.com/Mkittanan/FireBall-MT5/releases) and put it in its own folder.
@@ -97,23 +189,6 @@ Every setup can be switched on or off in the app, so you decide which ones trade
 - Each MT5 account keeps its own data folder, so switching accounts never mixes records
 - Secrets never appear in logs or Telegram messages
 
-## Tech stack
-
-`Python` · `MetaTrader 5 Python API` · `pytest` · `Telegram Bot API` · desktop GUI · Windows build pipeline
-
-## Testing journey
-
-The bot has gone through staged testing before every step up:
-
-| Phase | Period | Status |
-|---|---|---|
-| Forward test 1 | Apr 2026 | ✅ Passed |
-| Forward test 2 | May 2026 | ✅ Passed |
-| Live test on a demo account (forward test 3, logic check) | May – Dec 2026 | ✅ Completed |
-| Live test on a real account (to measure real swap and commission costs) | Dec 2026 – now | 🟢 Running |
-
-Alongside this, the full strategy was backtested over a year of real tick data (see [Backtest](#backtest-one-year-on-real-ticks) below).
-
 ## Backtest: one year on real ticks
 
 To see how the bot would have handled a full year, its trading logic was rebuilt as a test version and run in the **MetaTrader 5 Strategy Tester** on **100% real ticks**. The same year was run twice: once **without** and once **with** the stalled-trend filter added in v3.4.2 ([explained below](#the-stalled-trend-filter-live-since-18-dec-2026)). The live account runs with the filter on.
@@ -144,7 +219,10 @@ To see how the bot would have handled a full year, its trading logic was rebuilt
 
 With the filter on, the result in R was better in 9 of the 12 months.
 
-### How the year went (filter on)
+> ⚠️ **Read this with care.** The live settings (risk %, trailing stop and the stalled-trend filter) were chosen using this same 2026 data, so this is an **in-sample** result and is likely better than what live trading will deliver. The filter's own gain is not proven yet: the 95% range for the improvement runs from −10R to +134R, so part of it could still be luck, and the live account is what will show whether it holds. Real trading also has slippage and changing spreads, and the outcome depends heavily on compounding. Falling more than a quarter from a high in the first weeks, as the test did, is exactly what a real account could go through too. A backtest is not a promise of future results.
+
+<details>
+<summary><b>How the year went, month by month (filter on)</b></summary>
 
 - **January was the hardest month.** The account fell to **$2,473 on 16 January**, 18% below where it started and 27% below its early-January high. This was the worst point of the year.
 - **February–July:** a slow, steady climb; every month finished up, reaching **$10,304** by the end of July.
@@ -155,9 +233,14 @@ With the filter on, the result in R was better in 9 of the 12 months.
 
 The bot wins a little under half its trades. It makes money because its winners are larger than its losers, and it has to sit through long losing streaks (up to 19 in a row) to get there.
 
+</details>
+
 ### The stalled-trend filter (live since 18 Dec 2026)
 
 Looking back over the year, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. This filter screens those trades.
+
+<details>
+<summary><b>What it skips, why it helps, and how it was chosen</b></summary>
 
 **What it skips.** When the market is trending, the bot looks at the last 24 closed hourly bars and finds the extreme on the trade's side: the highest high for a buy, the lowest low for a sell. If that extreme was set **2 to 16 hours ago**, the trend has made its push and then stalled. A new Ribbon signal at that point is usually a late entry into a move that is running out, so the bot skips it. Ribbon trades in other market conditions, and all the other setups, are not affected.
 
@@ -168,7 +251,20 @@ Looking back over the year, most of the drawdown came from one place: **EMA Ribb
 
 **How it was chosen.** The rule was found using January–June data only, then checked on July–December, where it held for both buys and sells.
 
-> ⚠️ **Read this with care.** The live settings (risk %, trailing stop and the stalled-trend filter) were chosen using this same 2026 data, so this is an **in-sample** result and is likely better than what live trading will deliver. The filter's own gain is not proven yet: the 95% range for the improvement runs from −10R to +134R, so part of it could still be luck, and the live account is what will show whether it holds. Real trading also has slippage and changing spreads, and the outcome depends heavily on compounding. Falling more than a quarter from a high in the first weeks, as the test did, is exactly what a real account could go through too. A backtest is not a promise of future results.
+</details>
+
+## Testing journey
+
+The bot has gone through staged testing before every step up:
+
+| Phase | Period | Status |
+|---|---|---|
+| Forward test 1 | Apr 2026 | ✅ Passed |
+| Forward test 2 | May 2026 | ✅ Passed |
+| Live test on a demo account (forward test 3, logic check) | May – Dec 2026 | ✅ Completed |
+| Live test on a real account (to measure real swap and commission costs) | Dec 2026 – now | 🟢 Running |
+
+Alongside this, the full strategy was backtested over a year of real tick data (see [Backtest](#backtest-one-year-on-real-ticks) below).
 
 ## What I learned
 
@@ -183,6 +279,14 @@ Looking back over the year, most of the drawdown came from one place: **EMA Ribb
 - Changes are **measured, not guessed**: strategies and filters are kept, tuned or switched off based on their recorded results
 - Several **full-system audits** covering execution safety, data freshness, logging and security
 - Built with **AI pair-programming** (Claude) for coding, testing and documentation; the trading ideas, test plans and every release decision are mine
+
+**Tech stack:** `Python` · `MetaTrader 5 Python API` · `pytest` · `Telegram Bot API` · desktop GUI · Windows build pipeline
+
+## Roadmap
+
+- [ ] Measure real swap, commission and slippage on the live account
+- [ ] Check whether the stalled-trend filter's gain holds up in live trading
+- [ ] Test new setup ideas in simulation on fresh data before any of them reach the bot
 
 ---
 

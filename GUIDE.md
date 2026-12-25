@@ -96,11 +96,10 @@ Click **SETTINGS** (left menu) to open the settings panel on the right.
 
 | Tab | What it controls |
 |---|---|
-| **RISK** | Symbol, maximum open orders, risk % per trade, stop-loss size, reward target, trailing stop, daily-loss stop and equity-drop protection |
-| **FILTER** | Volatility, spread and distance filters, market-regime thresholds, trend filters, Stop & Reverse |
-| **GATE** | Trading-hour blocks, weekend rules, stale-signal and spike protection |
+| **RISK** | Symbol, maximum open orders, risk % per trade, maximum spread, stop-loss size, reward target, trailing stop, daily-loss stop, equity-drop protection and Stop & Reverse |
+| **GATE** | Trading-hour blocks and weekend rules |
 | **RADAR** | Telegram token and chat ID, dead-man ping URL, MT5 magic number (locked while running) |
-| **STRATEGY** | Turn each strategy on or off, grouped by market regime |
+| **STRATEGY** | Turn each strategy on or off, grouped by market regime, and set the filters each one uses |
 
 Tips:
 
