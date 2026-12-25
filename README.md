@@ -23,7 +23,7 @@
   <a href="#app-tour">App Tour</a> &nbsp;&middot;&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;&middot;&nbsp;
   <a href="#how-it-decides">Strategies</a> &nbsp;&middot;&nbsp;
-  <a href="#backtest-one-year-on-real-ticks">Backtest</a> &nbsp;&middot;&nbsp;
+  <a href="#backtest-2026-on-real-ticks">Backtest</a> &nbsp;&middot;&nbsp;
   <a href="#roadmap">Roadmap</a> &nbsp;&middot;&nbsp;
   <a href="GUIDE.md">User Guide</a> &nbsp;&middot;&nbsp;
   <a href="https://github.com/Mkittanan/FireBall-MT5/releases">Download</a>
@@ -41,13 +41,14 @@ A personal project designed, built and tested by **Kittanan Mongkolhattee** (RaY
 
 ## News
 
-- **2026-12-18: v3.4.2 released.** Adds the [stalled-trend filter](#the-stalled-trend-filter-live-since-18-dec-2026) for EMA Ribbon. It is off by default in the download and on in the live account.
-- **2026-12-08: Simpler settings (v3.4.0).** Fourteen rarely changed thresholds are now fixed in the program, and the remaining settings sit next to the setups that use them.
+- **2026-12-25: v3.5.3 released.** Adds a tenth setup, **Asian Breakout**, and a MULTI tab for setups that work in more than one market regime. Asian Breakout is off by default and still being tested. With it off, the bot trades the same as v3.4.2.
+- **2026-12-18: Stalled-trend filter (v3.4.2).** A new [filter](#the-stalled-trend-filter-live-since-18-dec-2026) for EMA Ribbon. It is off by default in the download and on in the live account.
 - **2026-12-04: Moved to a real account.** The demo phase finished, and live testing now measures real swap and commission costs.
 
 <details>
 <summary>Earlier news</summary>
 
+- **2026-12-08: Simpler settings (v3.4.0).** Fourteen rarely changed thresholds are now fixed in the program, and the remaining settings sit next to the setups that use them.
 - **2026-12-04: Windows Update reminders (v3.3.23).** The bot warns you before an update can restart the PC.
 - **2026-12-02: Settings need confirming (v3.3.19).** Nothing changes until you press CONFIRM, and every change is logged.
 - **2026-11-23: Weekend rules and event alerts (v3.3.10).** Optional Friday cut-off and weekend close, plus alerts before major events.
@@ -64,14 +65,14 @@ A personal project designed, built and tested by **Kittanan Mongkolhattee** (RaY
 
 ### 🧭 Reads the market first
 
-Sorts conditions into trend, range, squeeze or neutral, and only lets setups built for that regime fire. Nine setups, each with its own on/off switch.
+Sorts conditions into trend, range, squeeze or neutral, then uses the setups that suit them. Ten setups, each with its own on/off switch.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🛡️ Risk on every trade
 
-Sizes each position from account equity and stop-loss distance. Trailing stop, daily loss stop and drawdown protection are built in.
+Sizes each position from account equity and stop-loss distance, with optional trailing stop, daily loss stop and drawdown protection.
 
 </td>
 </tr>
@@ -87,7 +88,7 @@ Handles weekends and holidays, watches for stale data, and sends Telegram alerts
 
 ### 🔬 Tested on real ticks
 
-Backtested on 93 million real ticks from 2026: **+288.9R with a 30.9R (27.1%) maximum drawdown**. This is an in-sample result; [read the limits](#backtest-one-year-on-real-ticks).
+Backtested on 93 million real ticks from 2026: **+288.9R with a 30.9R (27.1%) maximum drawdown**. This is an in-sample result; [read the limits](#backtest-2026-on-real-ticks).
 
 </td>
 </tr>
@@ -105,12 +106,19 @@ All screens below use sample data.
 
 <img src="assets/app-calendar.png" alt="Calendar page with sample daily results and economic news" width="900">
 
-**Settings:** risk settings on the left, a strategy tab on the right. Changes apply only after CONFIRM.
+**Settings:** risk settings on the left, the EMA Ribbon settings in the MULTI tab on the right. Changes apply only after CONFIRM.
 
 <p>
   <img src="assets/app-settings-risk.png" alt="Risk settings panel with default values" width="400">
-  <img src="assets/app-settings-strategy.png" alt="Strategy settings panel with default values" width="400">
+  <img src="assets/app-settings-strategy.png" alt="EMA Ribbon settings in the MULTI tab with default values" width="400">
 </p>
+
+**Also in the app:**
+- **Stats:** a weekly scoreboard for each setup, daily and weekly charts, lifetime results and a balance curve
+- **Log:** everything the bot does, live, with filters
+- **START / STOP** and **Close All** buttons on every page
+- **Your own events** in the calendar, next to the news. News is for display and alerts only; the bot never trades on it
+- **Your account's currency** throughout, including cent accounts
 
 ## Quick start
 
@@ -148,7 +156,7 @@ Before any entry, the bot reads the market into one of four regimes:
 | **Squeeze** | Volatility has compressed and a breakout may follow |
 | **Neutral** | Conditions are mixed, so the bot mostly stays out |
 
-Each regime has its own setups:
+Eight setups belong to one regime. The last two can trade in several:
 
 | Setup | Regime | Idea |
 |---|---|---|
@@ -161,27 +169,41 @@ Each regime has its own setups:
 | **Squeeze Expand** | Squeeze | Catches the burst of momentum as a squeeze starts to open up |
 | **Squeeze Breakout** | Squeeze | Enters as the squeeze ends, in the direction price breaks out of the bands |
 | **EMA Ribbon** | Your choice | A separate fast-timeframe system that fires when a ribbon of moving averages newly lines up |
+| **Asian Breakout** (new, off by default) | Any | Marks the price range of the Asian session, then follows the first 15-minute close outside it. One trade a day, closed the same day |
 
-Every setup can be switched on or off in the app, so you decide which ones trade. Only setups built for the current regime can fire, and a stack of entry filters then checks the signal again (higher-timeframe direction, trading hours, volatility, spread and more) before an order is sent.
+You decide which setups trade. Before an order is sent, entry filters check the signal again. Which filters apply depends on the setup:
+
+- **Direction and strength:** does the signal agree with the higher timeframe, and is the trend strong enough?
+- **Timing:** has price already run too far, just spiked, or moved on since the signal?
+- **Trading hours:** block hours of the day for the whole bot, or for a single setup
+- **Crowding:** avoids entries too close to the last one, and adding to a side that is already losing
+
+EMA Ribbon also has its own options: which regimes it trades in, filters for stalled trends and young squeezes, and checks on 4-hour direction and trend strength.
 
 ## Risk management
 
 - **Position sizing by % risk:** every lot size is calculated from account equity and the stop-loss distance
-- **Daily loss kill switch:** stops new entries for the day once a loss limit is reached
-- **Equity protection:** closes everything and halts if drawdown from peak passes a set threshold
-- **Dynamic trailing stop:** locks in profit once a trade has moved far enough
+- **Stop-loss and target on every order:** both are sent to the broker with the order, so they stay in place even if the bot or PC goes offline
+- **Limit on open orders:** you set the maximum. Asian Breakout is counted separately, with at most one trade a day
+- **Daily loss stop (optional):** stops new entries for the day once a loss limit is reached
+- **Equity protection (optional):** closes everything and halts if equity drops too far from the day's peak
+- **Trailing stop (optional):** locks in profit once a trade has moved far enough
+- **Stop & Reverse (can be turned off):** when the market flips direction, opposing positions are closed before the bot considers new ones
 - **Volatility and spread guards:** skip entries when the market is too wild or too expensive to trade
+
+The daily loss stop, equity protection and trailing stop are off in a new install. Set a value for each one you want to use.
+
+> **Small accounts:** if the calculated size is below your broker's minimum lot, the bot uses the minimum lot. The real risk on that trade is then higher than your risk % setting.
 
 ## Built to run on its own
 
-- Weekend and market-holiday awareness, with alerts before major scheduled events
-- Watchdog checks for stale data, broker clock drift and missed updates
-- Every signal, block and trade is logged, so each decision can be reviewed afterwards
-- **Weekend rules:** no new entries from Friday midday (Thai time), and the bot closes its own positions before the Friday close to avoid weekend fees
-- **Stop & Reverse:** when the market flips direction, opposing positions are closed before the bot considers new ones
-- **Dead-man alert:** an optional outside ping service warns you if the bot goes silent, plus reminders before Windows Update can restart the PC
-- **Safe settings changes:** nothing takes effect until you press CONFIRM, and every change is logged with a timestamp
-- An automated test suite runs before every build
+- **Weekend rules (optional):** no new entries from 05:00 UTC on Friday (adjustable), and the bot closes its own positions before the Friday close. Market holidays are handled too
+- **Watchdog checks:** stale data, broker clock drift and missed updates
+- **Picks up where it left off:** after a restart, the bot manages its open positions again and records any that closed while it was off
+- **Guards against mistakes:** only one copy can run at a time, after an unconfirmed order the bot checks whether it was filled before trying again, and trading pauses if MT5 switches to another account
+- **Alerts:** Telegram messages for trades and major scheduled events, an hourly status update, a reminder before Windows Update can restart the PC, and an optional outside ping service that warns you if the bot goes silent
+- **Full records:** every signal, block, trade and settings change is logged, so each decision can be reviewed afterwards
+- **Tested before every release:** more than 1,900 automated tests
 
 ## Security and privacy
 
@@ -189,9 +211,11 @@ Every setup can be switched on or off in the app, so you decide which ones trade
 - Each MT5 account keeps its own data folder, so switching accounts never mixes records
 - Secrets never appear in logs or Telegram messages
 
-## Backtest: one year on real ticks
+## Backtest: 2026 on real ticks
 
-To see how the bot would have handled a full year, its trading logic was rebuilt as a test version and run in the **MetaTrader 5 Strategy Tester** on **100% real ticks**. The same year was run twice: once **without** and once **with** the stalled-trend filter added in v3.4.2 ([explained below](#the-stalled-trend-filter-live-since-18-dec-2026)). The live account runs with the filter on.
+To see how the bot would have handled 2026, its trading logic was rebuilt as a test version and run in the **MetaTrader 5 Strategy Tester** on **100% real ticks**. The same period was run twice: once **without** and once **with** the stalled-trend filter added in v3.4.2 ([explained below](#the-stalled-trend-filter-live-since-18-dec-2026)). The live account runs with the filter on.
+
+**Do these results apply to v3.5.3?** Yes, as long as Asian Breakout is off. Both versions were replayed on the same recorded prices against a simulated broker, and all 2,187 order requests were identical. Asian Breakout is not part of this backtest.
 
 | Setting | Value |
 |---|---|
@@ -237,7 +261,7 @@ The bot wins a little under half its trades. It makes money because its winners 
 
 ### The stalled-trend filter (live since 18 Dec 2026)
 
-Looking back over the year, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. This filter screens those trades.
+In the backtest, most of the drawdown came from one place: **EMA Ribbon trades taken during trends**. This filter screens those trades.
 
 <details>
 <summary><b>What it skips, why it helps, and how it was chosen</b></summary>
@@ -246,7 +270,7 @@ Looking back over the year, most of the drawdown came from one place: **EMA Ribb
 
 **Why it adds profit.**
 - **The skipped trades were the weak ones.** Trades the filter skips reached +1R (a gain equal to the amount risked) before −1R only **45%** of the time. Trend trades it keeps did so **54%** of the time.
-- **Together they lost money.** The 554 skipped trend trades lost **57R** combined over the year.
+- **Together they lost money.** The 554 skipped trend trades lost **57R** combined over the test period.
 - **Fewer losing trades pile up.** Without them, fewer losing positions build up on the same side while a trend stalls, which is where the deepest drawdowns came from.
 
 **How it was chosen.** The rule was found using January–June data only, then checked on July–December, where it held for both buys and sells.
@@ -263,8 +287,6 @@ The bot has gone through staged testing before every step up:
 | Forward test 2 | May 2026 | ✅ Passed |
 | Live test on a demo account (forward test 3, logic check) | May – Dec 2026 | ✅ Completed |
 | Live test on a real account (to measure real swap and commission costs) | Dec 2026 – now | 🟢 Running |
-
-Alongside this, the full strategy was backtested over a year of real tick data (see [Backtest](#backtest-one-year-on-real-ticks) below).
 
 ## What I learned
 
@@ -286,7 +308,7 @@ Alongside this, the full strategy was backtested over a year of real tick data (
 
 - [ ] Measure real swap, commission and slippage on the live account
 - [ ] Check whether the stalled-trend filter's gain holds up in live trading
-- [ ] Test new setup ideas in simulation on fresh data before any of them reach the bot
+- [ ] Finish testing Asian Breakout in simulation on new data before turning it on in the live account
 
 ---
 

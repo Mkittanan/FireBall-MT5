@@ -99,7 +99,7 @@ Click **SETTINGS** (left menu) to open the settings panel on the right.
 | **RISK** | Symbol, maximum open orders, risk % per trade, maximum spread, stop-loss size, reward target, trailing stop, daily-loss stop, equity-drop protection and Stop & Reverse |
 | **GATE** | Trading-hour blocks and weekend rules |
 | **RADAR** | Telegram token and chat ID, dead-man ping URL, MT5 magic number (locked while running) |
-| **STRATEGY** | Turn each strategy on or off, grouped by market regime, and set the filters each one uses |
+| **STRATEGY** | Turn each strategy on or off and set the filters it uses. Strategies are grouped into TREND, RANGE, SQUEEZE and **MULTI** (EMA Ribbon and Asian Breakout, which can trade in several market regimes) |
 
 Tips:
 
